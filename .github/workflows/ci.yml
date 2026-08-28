@@ -59,17 +59,27 @@ jobs:
           path: mmsource
           submodules: recursive
 
+      - name: Fetch CSS HL2SDK
+        uses: actions/checkout@v7
+        with:
+          repository: alliedmodders/hl2sdk
+          ref: css
+          path: hl2sdk-css
+          submodules: recursive
+
       - name: Set environment variables (Linux)
         if: matrix.target.os_name == 'linux'
         run: |
           echo "SOURCEMOD=$GITHUB_WORKSPACE/sourcemod" >> $GITHUB_ENV
           echo "MMSOURCE=$GITHUB_WORKSPACE/mmsource" >> $GITHUB_ENV
+          echo "HL2SDKCSS=$GITHUB_WORKSPACE/hl2sdk-css" >> $GITHUB_ENV
 
       - name: Set environment variables (Windows)
         if: matrix.target.os_name == 'windows'
         run: |
           echo "SOURCEMOD=$env:GITHUB_WORKSPACE/sourcemod" >> $env:GITHUB_ENV
           echo "MMSOURCE=$env:GITHUB_WORKSPACE/mmsource" >> $env:GITHUB_ENV
+          echo "HL2SDKCSS=$env:GITHUB_WORKSPACE/hl2sdk-css" >> $env:GITHUB_ENV
 
       - name: Build (Linux)
         if: matrix.target.os_name == 'linux'
@@ -79,6 +89,7 @@ jobs:
         run: |
           python3 ./configure.py \
             -o build \
+            --sdks css \
             --enable-optimize
           cd build
           ambuild
@@ -89,6 +100,7 @@ jobs:
         run: |
           python ./configure.py \
             -o build \
+            --sdks css \
             --enable-optimize
           cd build
           ambuild
